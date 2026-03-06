@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border: 4px solid #ff6b6b;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            max-width: 90%;
+            width: 400px;
+        }
+
+        h1 {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #ff6b6b;
+        }
+
+        .pixel-art {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+            image-rendering: pixelated;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 60px; /* INCREASED SPACING */
+            margin-top: 20px;
+            position: relative;
+            height: 70px;
+        }
+
+        button {
+            font-family: 'Press Start 2P', cursive;
+            padding: 15px 25px;
+            font-size: 12px;
+            border: 4px solid #333;
+            cursor: pointer;
+            transition: transform 0.1s;
+            box-shadow: 5px 5px 0px #333;
+            text-transform: uppercase;
+        }
+
+        button:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #333;
+        }
+
+        #yesBtn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #555;
+            color: white;
+            /* No absolute position initially - let flexbox handle spacing */
+        }
+
+        #success-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="question-section">
+            <img src="dog-dog-heart.gif" alt="Heart" class="pixel-art">
+            
+            <h1>Hey! I was wondering...<br>Would you go on a date with me?</h1>
+            
+            <div class="buttons">
+                <button id="yesBtn">YES</button>
+                <button id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div id="success-message">
+            <img src="love.gif" alt="Happy DOG" class="pixel-art">
+            <h1>YAY! 🎉<br>See you then 'jk' !</h1>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('question-section');
+        const successMessage = document.getElementById('success-message');
+
+        // Make the NO button run away when hovered
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed'; 
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // Make the NO button run away on mobile tap
+        noBtn.addEventListener('touchstart', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // When YES is clicked
+        yesBtn.addEventListener('click', () => {
+            questionSection.classList.add('hidden');
+            successMessage.style.display = 'flex';
+            createConfetti();
+        });
+
+        // Confetti Effect Function
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9f43', '#54a0ff'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
